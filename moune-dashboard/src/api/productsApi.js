@@ -11,6 +11,7 @@ export function saveProductApi({ id, fields, file }) {
 
   if (file?.size) body.set('file', file);
 
+  body.delete('size');
   return send(id ? 'patch' : 'post', id ? `/items/${id}` : '/items', body);
 }
 
